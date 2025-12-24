@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Wedding Agent | Kolkata's Most Trusted Matrimony</title>
+    <meta name="description" content="Find your perfect match with Your Wedding Agent. Kolkata's premier matrimonial service with dedicated relationship managers and 100% verified profiles.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Alpine.js -->
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif Bengali"', 'serif'], // culturally relevant font
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                    },
+                    colors: {
+                        wedding: {
+                            red: '#be123c', // Bengali Red
+                            darkRed: '#881337',
+                            gold: '#d4af37', // Gold
+                            cream: '#fdfbf7',
+                            pink: '#fce7f3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .hero-pattern {
+            background-color: #be123c;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4af37' fill-opacity='0.1' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-wedding-cream" x-data="{ mobileMenu: false, loginModal: false }">
+
+    <!-- Top Bar -->
+    <div class="bg-wedding-darkRed text-white text-xs py-2 border-b border-wedding-red">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span class="flex items-center gap-1"><i data-lucide="phone" class="w-3 h-3 text-wedding-gold"></i> +91 33 2456 7890</span>
+                <span class="hidden md:flex items-center gap-1"><i data-lucide="mail" class="w-3 h-3 text-wedding-gold"></i> help@yourweddingagent.com</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hover:text-wedding-gold transition">Success Stories</a>
+                <span>|</span>
+                <a href="#" class="hover:text-wedding-gold transition">Membership Plans</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="text-wedding-red transform group-hover:scale-110 transition duration-300">
+                    <i data-lucide="heart-handshake" class="w-10 h-10"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-2xl font-bold text-wedding-red leading-none">Your Wedding</span>
+                    <span class="text-xs font-bold text-gray-600 uppercase tracking-[0.2em] ml-0.5">Agent</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center space-x-8 font-medium text-gray-700">
+                <a href="#search" class="hover:text-wedding-red transition">Browse Profiles</a>
+                <a href="#services" class="hover:text-wedding-red transition">Our Services</a>
+                <a href="#success" class="hover:text-wedding-red transition">Happy Couples</a>
+                <button @click="loginModal = true" class="text-wedding-red font-bold hover:underline">Login</button>
+                <button class="bg-wedding-red hover:bg-wedding-darkRed text-white px-6 py-2 rounded-full font-bold shadow-lg transition transform hover:-translate-y-0.5">
+                    Register Free
+                </button>
+            </nav>
+
+            <!-- Mobile Toggle -->
+            <button @click="mobileMenu = !mobileMenu" class="lg:hidden text-wedding-red">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenu" 
+             x-transition 
+             class="lg:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl z-50" x-cloak>
+            <div class="flex flex-col p-4 space-y-4 font-medium text-center">
+                <a href="#search" @click="mobileMenu = false" class="text-gray-700">Browse Profiles</a>
+                <a href="#services" @click="mobileMenu = false" class="text-gray-700">Services</a>
+                <a href="#success" @click="mobileMenu = false" class="text-gray-700">Success Stories</a>
+                <button @click="loginModal = true; mobileMenu = false" class="text-wedding-red font-bold">Login</button>
+                <button class="bg-wedding-red text-white py-3 rounded-full w-full shadow">Register Free</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-[650px] flex items-center justify-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1594142438812-70678d795df9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Bengali Wedding Couple" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-wedding-darkRed/90 via-wedding-red/40 to-transparent"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <!-- Hero Text -->
+            <div class="text-white space-y-6">
+                <div class="inline-block border border-wedding-gold px-4 py-1 rounded-full bg-black/20 backdrop-blur-sm">
+                    <span class="text-wedding-gold text-sm font-bold uppercase tracking-widest">Kolkata's No.1 Matrimony</span>
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight">
+                    Find Your <br> <span class="text-wedding-gold font-script text-6xl md:text-8xl">Soulmate</span>
+                </h1>
+                <p class="text-lg text-gray-100 max-w-lg">
+                    Trusted by lakhs of Bengali families. We combine tradition with technology to help you find the perfect match.
+                </p>
+                <div class="flex flex-wrap gap-4 text-sm font-semibold">
+                    <span class="flex items-center gap-2"><i data-lucide="check-circle" class="text-wedding-gold"></i> 100% Verified Profiles</span>
+                    <span class="flex items-center gap-2"><i data-lucide="check-circle" class="text-wedding-gold"></i> Secure & Private</span>
+                </div>
+            </div>
+
+            <!-- Search Widget -->
+            <div class="bg-white/95 backdrop-blur-md p-8 rounded-2xl shadow-2xl max-w-md ml-auto border-t-4 border-wedding-red">
+                <h3 class="text-2xl font-serif font-bold text-gray-800 mb-6 flex items-center gap-2">
+                    <i data-lucide="search" class="w-6 h-6 text-wedding-red"></i> Quick Search
+                </h3>
+                <form class="space-y-4" onsubmit="event.preventDefault(); window.location.href='#profiles'">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Looking For</label>
+                            <select class="w-full border border-gray-300 rounded p-2.5 focus:outline-none focus:border-wedding-red">
+                                <option>Bride</option>
+                                <option>Groom</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Age</label>
+                            <div class="flex gap-2">
+                                <select class="w-full border border-gray-300 rounded p-2.5">
+                                    <option>20</option>
+                                    <option>24</option>
+                                    <option>28</option>
+                                </select>
+                                <span class="self-center text-gray-400">to</span>
+                                <select class="w-full border border-gray-300 rounded p-2.5">
+                                    <option>25</option>
+                                    <option>30</option>
+                                    <option>35</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Religion</label>
+                        <select class="w-full border border-gray-300 rounded p-2.5 focus:outline-none focus:border-wedding-red">
+                            <option>Hindu</option>
+                            <option>Muslim</option>
+                            <option>Christian</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Mother Tongue</label>
+                        <select class="w-full border border-gray-300 rounded p-2.5 focus:outline-none focus:border-wedding-red">
+                            <option>Bengali</option>
+                            <option>Hindi</option>
+                            <option>English</option>
+                        </select>
+                    </div>
+                    <button class="w-full bg-wedding-red hover:bg-wedding-darkRed text-white font-bold py-3 rounded shadow-lg transition text-lg mt-2">
+                        Let's Begin
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-white" id="services">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-wedding-red font-bold uppercase tracking-widest text-xs">Why Choose Us</span>
+                <h2 class="font-serif text-4xl font-bold text-gray-900 mt-2">The "Agent" Advantage</h2>
+                <p class="text-gray-500 mt-4 max-w-2xl mx-auto">Unlike automated algorithms, we provide a personalized touch to your partner search.</p>
+                <div class="w-20 h-1 bg-wedding-gold mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="text-center p-8 rounded-xl hover:shadow-xl transition border border-gray-100 bg-wedding-pink/20">
+                    <div class="w-16 h-16 bg-wedding-red/10 text-wedding-red rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="user-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3">Relationship Manager</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        A dedicated agent assigned to you who understands your family values and filters matches manually.
+                    </p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="text-center p-8 rounded-xl hover:shadow-xl transition border border-gray-100 bg-wedding-pink/20">
+                    <div class="w-16 h-16 bg-wedding-red/10 text-wedding-red rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3">100% ID Verified</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Every profile is manually verified with government ID proofs (Aadhaar/Passport) to ensure safety.
+                    </p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="text-center p-8 rounded-xl hover:shadow-xl transition border border-gray-100 bg-wedding-pink/20">
+                    <div class="w-16 h-16 bg-wedding-red/10 text-wedding-red rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="lock" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3">Privacy Control</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Complete control over who sees your photos and contact details. We prioritize your privacy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profiles" class="py-20 bg-wedding-cream">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-serif text-4xl font-bold text-gray-900">Featured Profiles</h2>
+                    <p class="text-gray-500 mt-2">Handpicked matches based on your location.</p>
+                </div>
+                <a href="#" class="text-wedding-red font-bold hover:underline hidden md:block">View All Profiles</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Profile Card 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition duration-300 group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Groom" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-4">
+                            <span class="text-white font-bold block">S. Chatterjee, 29</span>
+                            <span class="text-gray-300 text-xs">Software Engineer, Kolkata</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between text-xs text-gray-500 mb-4">
+                            <span>5'10"</span>
+                            <span>Hindu, Brahmin</span>
+                            <span>MBA</span>
+                        </div>
+                        <button class="w-full border border-wedding-red text-wedding-red font-bold py-2 rounded hover:bg-wedding-red hover:text-white transition">Connect Now</button>
+                    </div>
+                </div>
+
+                <!-- Profile Card 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition duration-300 group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1616091093746-6eb872a91176?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bride" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-4">
+                            <span class="text-white font-bold block">P. Roy, 26</span>
+                            <span class="text-gray-300 text-xs">Teacher, Salt Lake</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between text-xs text-gray-500 mb-4">
+                            <span>5'4"</span>
+                            <span>Hindu, Kayastha</span>
+                            <span>M.A. English</span>
+                        </div>
+                        <button class="w-full border border-wedding-red text-wedding-red font-bold py-2 rounded hover:bg-wedding-red hover:text-white transition">Connect Now</button>
+                    </div>
+                </div>
+
+                <!-- Profile Card 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition duration-300 group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1621252179027-94459d27d3ee?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Groom" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-4">
+                            <span class="text-white font-bold block">A. Banerjee, 31</span>
+                            <span class="text-gray-300 text-xs">Bank Manager, Howrah</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between text-xs text-gray-500 mb-4">
+                            <span>5'11"</span>
+                            <span>Hindu, Brahmin</span>
+                            <span>M.Com</span>
+                        </div>
+                        <button class="w-full border border-wedding-red text-wedding-red font-bold py-2 rounded hover:bg-wedding-red hover:text-white transition">Connect Now</button>
+                    </div>
+                </div>
+
+                <!-- Profile Card 4 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-2xl transition duration-300 group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600342939109-77f3002d250f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bride" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500">
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-4">
+                            <span class="text-white font-bold block">R. Das, 27</span>
+                            <span class="text-gray-300 text-xs">Doctor, New Town</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between text-xs text-gray-500 mb-4">
+                            <span>5'5"</span>
+                            <span>Hindu, Kayastha</span>
+                            <span>MBBS</span>
+                        </div>
+                        <button class="w-full border border-wedding-red text-wedding-red font-bold py-2 rounded hover:bg-wedding-red hover:text-white transition">Connect Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10 md:hidden">
+                <a href="#" class="text-wedding-red font-bold border border-wedding-red px-6 py-2 rounded">View All Profiles</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section id="success" class="py-24 hero-pattern text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-wedding-gold font-bold uppercase tracking-widest text-xs">Happily Ever After</span>
+                <h2 class="font-serif text-4xl font-bold mt-2">Success Stories</h2>
+                <div class="w-20 h-1 bg-white mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <!-- Story 1 -->
+                <div class="bg-white text-gray-800 p-6 rounded-2xl shadow-xl flex flex-col md:flex-row gap-6 items-center">
+                    <img src="https://images.unsplash.com/photo-1628120305608-2e0e03a95d52?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Couple" class="w-24 h-24 rounded-full object-cover border-4 border-wedding-red">
+                    <div>
+                        <h4 class="font-serif font-bold text-xl text-wedding-red">Rahul & Anjali</h4>
+                        <p class="text-xs text-gray-500 mb-3">Married March 2024</p>
+                        <p class="text-sm italic">"My Relationship Manager at Your Wedding Agent understood exactly what I was looking for. We met, clicked instantly, and the rest is history!"</p>
+                    </div>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="bg-white text-gray-800 p-6 rounded-2xl shadow-xl flex flex-col md:flex-row gap-6 items-center">
+                    <img src="https://images.unsplash.com/photo-1644335445218-09559c402179?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Couple" class="w-24 h-24 rounded-full object-cover border-4 border-wedding-red">
+                    <div>
+                        <h4 class="font-serif font-bold text-xl text-wedding-red">Amit & Priya</h4>
+                        <p class="text-xs text-gray-500 mb-3">Married Dec 2023</p>
+                        <p class="text-sm italic">"The verification process gave us peace of mind. Highly recommend for any Bengali family looking for a trusted platform."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="heart-handshake" class="w-8 h-8 text-wedding-red"></i>
+                        <span class="font-serif text-xl font-bold text-white">Your Wedding Agent</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                        Kolkata's most trusted matrimonial service. Bridging hearts with tradition and trust since 2010.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-widest text-xs mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-wedding-gold">About Us</a></li>
+                        <li><a href="#" class="hover:text-wedding-gold">Careers</a></li>
+                        <li><a href="#" class="hover:text-wedding-gold">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-wedding-gold">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-widest text-xs mb-4">Help & Support</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-wedding-gold">24x7 Live Help</a></li>
+                        <li><a href="#" class="hover:text-wedding-gold">Feedback</a></li>
+                        <li><a href="#" class="hover:text-wedding-gold">FAQs</a></li>
+                        <li><a href="#" class="hover:text-wedding-gold">Safety Tips</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-widest text-xs mb-4">Office</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-wedding-gold mt-1"></i>
+                            <span>42, Park Street, Kolkata,<br>West Bengal - 700016</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-wedding-gold"></i>
+                            <span>help@yourweddingagent.com</span>
+                        </li>
+                    </ul>
+                    <div class="flex gap-4 mt-6">
+                        <a href="#" class="hover:text-wedding-gold"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="hover:text-wedding-gold"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="hover:text-wedding-gold"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+                <p>&copy; 2025 Your Wedding Agent. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div x-show="loginModal" class="fixed inset-0 z-[100] flex items-center justify-center px-4" x-cloak>
+        <div @click="loginModal = false" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md relative z-10 overflow-hidden">
+            <div class="bg-wedding-red p-4 flex justify-between items-center text-white">
+                <h3 class="font-bold text-lg">Welcome Back</h3>
+                <button @click="loginModal = false"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <div class="p-8">
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Email / Mobile ID</label>
+                        <input type="text" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-wedding-red" placeholder="Enter ID">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">Password</label>
+                        <input type="password" class="w-full border border-gray-300 rounded p-3 focus:outline-none focus:border-wedding-red" placeholder="Enter Password">
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <label class="flex items-center gap-2">
+                            <input type="checkbox" class="text-wedding-red rounded"> Remember me
+                        </label>
+                        <a href="#" class="text-wedding-red font-semibold">Forgot Password?</a>
+                    </div>
+                    <button class="w-full bg-wedding-red hover:bg-wedding-darkRed text-white font-bold py-3 rounded transition">Login</button>
+                </form>
+                <div class="text-center mt-6 text-sm">
+                    <p class="text-gray-500">New to Your Wedding Agent?</p>
+                    <a href="#" class="text-wedding-red font-bold hover:underline">Create a Free Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
